@@ -1,0 +1,2 @@
+SKIP common/HOW_TO_MAKE_NEW_SHIPS.txt:55: Unexpected '!'
+files=2351 failed=1 repairs=2 bytes=35449444 keys=32796 entries=42260 retained_docs=211 parse_ms=83.3 insert_ms=7.6 ready_ms=149.4 check_ms=1.9 index_peak_MiB=93.8 check_peak_MiB=94.5 counts={"armies": 70, "omitted_from_uses": 57, "technologies": 683, "trigger_scopes_checked": 307, "triggered_hidden_events": 2917} findings=2944

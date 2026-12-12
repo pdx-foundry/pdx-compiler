@@ -1,0 +1,9 @@
+[package]
+name = "rule-noise-prototype"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+pdxscript = { path = "/Users/jackson/Developer/pdx-foundry/pdxscript-rs" }
+libc = "0.2"

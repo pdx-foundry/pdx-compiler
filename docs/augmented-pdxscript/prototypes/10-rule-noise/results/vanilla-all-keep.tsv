@@ -1,0 +1,167 @@
+trigger scope	common/armies/01_assault_armies.txt	24	assault_army	"mismatched scope for `is_nomadic`
+  22 | from = {
+  24 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	33	assault_army	"mismatched scope for `is_nomadic`
+  31 | from = {
+  33 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	130	slave_army	"mismatched scope for `is_nomadic`
+  128 | from = {
+  130 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	139	slave_army	"mismatched scope for `is_nomadic`
+  137 | from = {
+  139 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	242	clone_army	"mismatched scope for `is_nomadic`
+  240 | from = {
+  242 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	251	clone_army	"mismatched scope for `is_nomadic`
+  249 | from = {
+  251 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	336	robotic_army	"mismatched scope for `is_nomadic`
+  334 | from = {
+  336 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	345	robotic_army	"mismatched scope for `is_nomadic`
+  343 | from = {
+  345 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	419	psionic_army	"mismatched scope for `is_nomadic`
+  417 | from = {
+  419 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	428	psionic_army	"mismatched scope for `is_nomadic`
+  426 | from = {
+  428 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	505	xenomorph_army	"mismatched scope for `is_nomadic`
+  503 | from = {
+  505 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	514	xenomorph_army	"mismatched scope for `is_nomadic`
+  512 | from = {
+  514 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	575	gene_warrior_army	"mismatched scope for `is_nomadic`
+  573 | from = {
+  575 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	584	gene_warrior_army	"mismatched scope for `is_nomadic`
+  582 | from = {
+  584 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	683	abomination_army	"mismatched scope for `is_nomadic`
+  681 | from = {
+  683 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	692	abomination_army	"mismatched scope for `is_nomadic`
+  690 | from = {
+  692 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	803	machine_assault_1	"mismatched scope for `is_nomadic`
+  801 | from = {
+  803 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	812	machine_assault_1	"mismatched scope for `is_nomadic`
+  810 | from = {
+  812 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	875	machine_assault_2	"mismatched scope for `is_nomadic`
+  873 | from = {
+  875 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	884	machine_assault_2	"mismatched scope for `is_nomadic`
+  882 | from = {
+  884 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	939	machine_assault_3	"mismatched scope for `is_nomadic`
+  937 | from = {
+  939 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	948	machine_assault_3	"mismatched scope for `is_nomadic`
+  946 | from = {
+  948 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1117	individual_machine_assault_1	"mismatched scope for `is_nomadic`
+  1115 | from = {
+  1117 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1126	individual_machine_assault_1	"mismatched scope for `is_nomadic`
+  1124 | from = {
+  1126 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1189	individual_machine_assault_2	"mismatched scope for `is_nomadic`
+  1187 | from = {
+  1189 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1198	individual_machine_assault_2	"mismatched scope for `is_nomadic`
+  1196 | from = {
+  1198 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1253	individual_machine_assault_3	"mismatched scope for `is_nomadic`
+  1251 | from = {
+  1253 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1262	individual_machine_assault_3	"mismatched scope for `is_nomadic`
+  1260 | from = {
+  1262 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1311	perfected_clone_army	"mismatched scope for `is_nomadic`
+  1309 | from = {
+  1311 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1320	perfected_clone_army	"mismatched scope for `is_nomadic`
+  1318 | from = {
+  1320 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1394	ember_legion	"mismatched scope for `is_nomadic`
+  1392 | from = {
+  1394 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/01_assault_armies.txt	1403	ember_legion	"mismatched scope for `is_nomadic`
+  1401 | from = {
+  1403 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/02_event_armies.txt	249	titanic_assault_army	"mismatched scope for `is_nomadic`
+  247 | from = {
+  249 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/02_event_armies.txt	258	titanic_assault_army	"mismatched scope for `is_nomadic`
+  256 | from = {
+  258 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/02_event_armies.txt	342	titanic_azizian_assault_army	"mismatched scope for `is_nomadic`
+  340 | from = {
+  342 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/02_event_armies.txt	351	titanic_azizian_assault_army	"mismatched scope for `is_nomadic`
+  349 | from = {
+  351 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/02_event_armies.txt	575	imperial_legion	"mismatched scope for `is_nomadic`
+  573 | from = {
+  575 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+trigger scope	common/armies/02_event_armies.txt	584	imperial_legion	"mismatched scope for `is_nomadic`
+  582 | from = {
+  584 | expected `country`, found `species`
+note: the army rule declares `from` as `species` (armies.cwt:33)"
+repeated field	common/technology/00_biogenesis_tech.txt	2655	tech_wilderness_terraform	"field `start_tech` specified more than once
+  2653 | first specified here
+  2655 | specified again here"
+repeated field	common/technology/00_eng_weapon_tech.txt	14	tech_mass_drivers_1	"field `start_tech` specified more than once
+  12 | first specified here
+  14 | specified again here"
+repeated field	common/technology/00_phys_weapon_tech.txt	14	tech_lasers_1	"field `start_tech` specified more than once
+  12 | first specified here
+  14 | specified again here"
+repeated field	common/technology/00_soc_tech.txt	3224	tech_gene_expressions	"field `prereqfor_desc` specified more than once
+  3217 | first specified here
+  3224 | specified again here"
+repeated field	common/technology/00_soc_tech.txt	4385	tech_psi_jump_drive_1	"field `is_dangerous` specified more than once
+  4382 | first specified here
+  4385 | specified again here"

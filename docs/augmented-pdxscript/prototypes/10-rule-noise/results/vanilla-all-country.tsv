@@ -1,0 +1,15 @@
+repeated field	common/technology/00_biogenesis_tech.txt	2655	tech_wilderness_terraform	"field `start_tech` specified more than once
+  2653 | first specified here
+  2655 | specified again here"
+repeated field	common/technology/00_eng_weapon_tech.txt	14	tech_mass_drivers_1	"field `start_tech` specified more than once
+  12 | first specified here
+  14 | specified again here"
+repeated field	common/technology/00_phys_weapon_tech.txt	14	tech_lasers_1	"field `start_tech` specified more than once
+  12 | first specified here
+  14 | specified again here"
+repeated field	common/technology/00_soc_tech.txt	3224	tech_gene_expressions	"field `prereqfor_desc` specified more than once
+  3217 | first specified here
+  3224 | specified again here"
+repeated field	common/technology/00_soc_tech.txt	4385	tech_psi_jump_drive_1	"field `is_dangerous` specified more than once
+  4382 | first specified here
+  4385 | specified again here"

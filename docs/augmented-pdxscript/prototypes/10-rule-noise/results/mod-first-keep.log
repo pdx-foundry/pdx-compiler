@@ -1,0 +1,2 @@
+SKIP common/megastructures/zz_e_stellar_ring_habitat.txt:459: Unexpected delimiter
+files=1345 failed=1 repairs=0 bytes=15187560 keys=12359 entries=15119 retained_docs=113 parse_ms=31.9 insert_ms=2.3 ready_ms=65.4 check_ms=0.5 index_peak_MiB=41.6 check_peak_MiB=41.9 counts={"armies": 46, "technologies": 302, "technologies_with_inline_fields": 49, "trigger_scopes_checked": 348, "triggered_hidden_events": 816} findings=816

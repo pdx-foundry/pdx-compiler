@@ -1,0 +1,58 @@
+# PROTOTYPE. Candidate C: declarations with keywords.
+# One source file: features/resonance.<ext>. The mod prefix is in the project file.
+#
+# Rule: a declaration is "<type> <name> <clauses> { body }" with no "=".
+# The type is a type name from the rule data (technology, country_event).
+# A declared name is an id of this mod: the compiler writes the full, prefixed id
+# at the declaration and at each place that uses the name.
+# Inside a declaration, a quoted string in a text field is display text.
+# All other body content is plain PDXScript.
+
+country_flag heard_the_hum
+
+technology resonance_theory {
+	name = "Crystal Resonance Theory"
+	desc = "The lattice hums at frequencies we are only beginning to hear."
+	area = physics
+	tier = 2
+	category = { particles }
+	cost = 2000
+	weight = 80
+	prerequisites = { tech_space_science_1 }
+	potential = {
+		NOT = { is_fallen_empire = yes }
+	}
+	modifier = {
+		country_unity_produces_mult = 0.5
+	}
+	weight_modifier = {
+		modifier = {
+			factor = 2
+			has_civic = civic_technocracy
+		}
+		modifier = {
+			factor = 0.5
+			is_at_war = yes
+		}
+		modifier = {
+			factor = 0
+			NOT = { has_country_flag = heard_the_hum }
+		}
+	}
+}
+
+country_event resonance.1 from system on on_system_survey {
+	title = "The Hum Returns"
+	desc = "Deep in the lattice, something answers back."
+	picture = GFX_evt_physics_research
+	trigger = {
+		NOT = { has_country_flag = heard_the_hum }
+		from = { is_inside_nebula = yes }
+	}
+	immediate = {
+		set_country_flag = heard_the_hum
+	}
+	option = {
+		name = "Fascinating."
+	}
+}

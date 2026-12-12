@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule checks on real script</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:54rem;margin:3rem auto;padding:0 1rem;color:#202b2e}
+fieldset{border:0;margin:1rem 0;padding:0}legend,h2{font-weight:650}label{display:inline-block;margin-right:1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f5;padding:.7rem 1rem}
+button,select{font:inherit}small{color:#475658}
+</style><main>
+<h1>Rule checks on real script</h1>
+<p>Which messages appear when the checker changes how it reads overlapping event types or an omitted army scope?</p>
+<label>Script <select id="corpus"><option value="vanilla">Stellaris 4.6.1</option><option value="mod">Gigastructural Engineering</option></select></label>
+<fieldset><legend>Matching event subtypes</legend>
+<label><input type="radio" name="type" value="first"> First match</label>
+<label><input type="radio" name="type" value="all" checked> All matches</label></fieldset>
+<fieldset><legend>Army cost trigger with an omitted FROM</legend>
+<label><input type="radio" name="scope" value="clear"> Clear the slot</label>
+<label><input type="radio" name="scope" value="keep" checked> Keep the declared species</label>
+<label><input type="radio" name="scope" value="country"> Supply country explicitly</label></fieldset>
+<section aria-live="polite" id="results"></section>
+<h2>Inspect a case</h2>
+<button id="event">Hidden event with two matches</button>
+<button id="army">Army with a country-only trigger</button>
+<button id="override">Try an explicit country slot</button>
+<p id="note"></p><small>Each group shows up to two examples. Counts cover only the selected checks.</small>
+</main><script>
+const data={"mod-all-clear": {}, "mod-all-country": {}, "mod-all-keep": {}, "mod-first-clear": {"subtype title": {"count": 816, "examples": ["events/!_giga_overwritten_events.txt:4 \u00b7 utopia.4001\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`.", "events/!_giga_overwritten_events.txt:293 \u00b7 utopia.4006\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`."]}}, "mod-first-keep": {"subtype title": {"count": 816, "examples": ["events/!_giga_overwritten_events.txt:4 \u00b7 utopia.4001\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`.", "events/!_giga_overwritten_events.txt:293 \u00b7 utopia.4006\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`."]}}, "vanilla-all-clear": {"missing scope": {"count": 57, "examples": ["common/armies/01_assault_armies.txt:22 \u00b7 assault_army\nThis army cost trigger uses `from`. The `resources` rule omits it.", "common/armies/01_assault_armies.txt:31 \u00b7 assault_army\nThis army cost trigger uses `from`. The `resources` rule omits it."]}, "repeated field": {"count": 5, "examples": ["common/technology/00_biogenesis_tech.txt:2655 \u00b7 tech_wilderness_terraform\nfield `start_tech` specified more than once\n  2653 | first specified here\n  2655 | specified again here", "common/technology/00_soc_tech.txt:3224 \u00b7 tech_gene_expressions\nfield `prereqfor_desc` specified more than once\n  3217 | first specified here\n  3224 | specified again here"]}}, "vanilla-all-country": {"repeated field": {"count": 5, "examples": ["common/technology/00_biogenesis_tech.txt:2655 \u00b7 tech_wilderness_terraform\nfield `start_tech` specified more than once\n  2653 | first specified here\n  2655 | specified again here", "common/technology/00_soc_tech.txt:3224 \u00b7 tech_gene_expressions\nfield `prereqfor_desc` specified more than once\n  3217 | first specified here\n  3224 | specified again here"]}}, "vanilla-all-keep": {"trigger scope": {"count": 38, "examples": ["common/armies/01_assault_armies.txt:24 \u00b7 assault_army\nmismatched scope for `is_nomadic`\n  22 | from = {\n  24 | expected `country`, found `species`\nnote: the army rule declares `from` as `species` (armies.cwt:33)", "common/armies/01_assault_armies.txt:33 \u00b7 assault_army\nmismatched scope for `is_nomadic`\n  31 | from = {\n  33 | expected `country`, found `species`\nnote: the army rule declares `from` as `species` (armies.cwt:33)"]}, "repeated field": {"count": 5, "examples": ["common/technology/00_biogenesis_tech.txt:2655 \u00b7 tech_wilderness_terraform\nfield `start_tech` specified more than once\n  2653 | first specified here\n  2655 | specified again here", "common/technology/00_soc_tech.txt:3224 \u00b7 tech_gene_expressions\nfield `prereqfor_desc` specified more than once\n  3217 | first specified here\n  3224 | specified again here"]}}, "vanilla-first-clear": {"missing scope": {"count": 57, "examples": ["common/armies/01_assault_armies.txt:22 \u00b7 assault_army\nThis army cost trigger uses `from`. The `resources` rule omits it.", "common/armies/01_assault_armies.txt:31 \u00b7 assault_army\nThis army cost trigger uses `from`. The `resources` rule omits it."]}, "repeated field": {"count": 5, "examples": ["common/technology/00_biogenesis_tech.txt:2655 \u00b7 tech_wilderness_terraform\nfield `start_tech` specified more than once\n  2653 | first specified here\n  2655 | specified again here", "common/technology/00_soc_tech.txt:3224 \u00b7 tech_gene_expressions\nfield `prereqfor_desc` specified more than once\n  3217 | first specified here\n  3224 | specified again here"]}, "subtype title": {"count": 2901, "examples": ["events/achievement_events.txt:4 \u00b7 achievement.1\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`.", "events/achievement_events.txt:33 \u00b7 achievement.2\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`."]}}, "vanilla-first-keep": {"trigger scope": {"count": 38, "examples": ["common/armies/01_assault_armies.txt:24 \u00b7 assault_army\nmismatched scope for `is_nomadic`\n  22 | from = {\n  24 | expected `country`, found `species`\nnote: the army rule declares `from` as `species` (armies.cwt:33)", "common/armies/01_assault_armies.txt:33 \u00b7 assault_army\nmismatched scope for `is_nomadic`\n  31 | from = {\n  33 | expected `country`, found `species`\nnote: the army rule declares `from` as `species` (armies.cwt:33)"]}, "repeated field": {"count": 5, "examples": ["common/technology/00_biogenesis_tech.txt:2655 \u00b7 tech_wilderness_terraform\nfield `start_tech` specified more than once\n  2653 | first specified here\n  2655 | specified again here", "common/technology/00_soc_tech.txt:3224 \u00b7 tech_gene_expressions\nfield `prereqfor_desc` specified more than once\n  3217 | first specified here\n  3224 | specified again here"]}, "subtype title": {"count": 2901, "examples": ["events/achievement_events.txt:4 \u00b7 achievement.1\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`.", "events/achievement_events.txt:33 \u00b7 achievement.2\nThe visible-event rule requires a title. This triggered event also declares `hide_window = yes`."]}}};
+const q=s=>document.querySelector(s);
+function choose(group,value){q('input[name="'+group+'"][value="'+value+'"]').checked=true}
+function display(){
+ const override=q('input[name=scope]:checked').value==='country';
+ if(override)choose('type','all');
+ q('input[value=first]').disabled=override;
+ const corpus=q('#corpus').value, type=q('input[name=type]:checked').value;
+ const scope=override?'country':q('input[name=scope]:checked').value;
+ const groups=data[[corpus,type,scope].join('-')];
+ const root=q('#results');root.replaceChildren();
+ function add(tag,txt){const el=document.createElement(tag);el.textContent=txt;root.append(el)}
+ add('h2',Object.values(groups).reduce((n,g)=>n+g.count,0)+' findings');
+ if(override)add('p','Local experiment with all matches and an explicit country FROM in army resources.');
+ for(const [label,g] of Object.entries(groups)){add('h3',label+' · '+g.count);for(const sample of g.examples)add('pre',sample)}
+ q('#note').textContent='';
+}
+document.querySelectorAll('input,select').forEach(el=>el.onchange=()=>display());
+function preset(type,scope,note){q('#corpus').value='vanilla';choose('type',type);choose('scope',scope);display();q('#note').textContent=note}
+q('#event').onclick=()=>preset('first','keep','Switch to All matches. The hidden event no longer requires a title.');
+q('#army').onclick=()=>preset('all','clear','Switch to Keep the declared species. FROM now exists, but is_nomadic requires a country.');
+q('#override').onclick=()=>preset('all','country','The override removes the army reports. The five technology reports remain.');
+display();
+</script></html>
