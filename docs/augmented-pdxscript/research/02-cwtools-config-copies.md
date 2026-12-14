@@ -1,5 +1,7 @@
 # Research 02: copies of the cwtools Stellaris config
 
+Ticket: [Which cwtools config to follow](https://linear.app/yeager-j/issue/PDX-3/which-cwtools-config-to-follow)
+
 Date of research: 2026-12-03. All GitHub data came from read-only `gh` queries on public repositories. Local data came from read-only `git` and `diff` commands. Nothing was fetched, pulled, or changed.
 
 ## Short answer

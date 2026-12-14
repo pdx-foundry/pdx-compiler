@@ -1,6 +1,6 @@
 # What the compiler needs from a Stellaris installation
 
-Ticket: `../issues/07-what-the-compiler-needs-from-a-stellaris-installation.md`
+Ticket: [What the compiler needs from a Stellaris installation](https://linear.app/yeager-j/issue/PDX-6/what-the-compiler-needs-from-a-stellaris-installation)
 
 Paths below that start with `SDK/` mean `/Users/jackson/Developer/pdx-foundry/pdx-ts-sdk/`. Paths that start with `RS/` mean `/Users/jackson/Developer/pdx-foundry/pdxscript-rs/`. Paths that start with `GAME/` mean the local Stellaris folder (`~/Library/Application Support/Steam/steamapps/common/Stellaris`).
 

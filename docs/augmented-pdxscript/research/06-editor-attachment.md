@@ -1,5 +1,7 @@
 # How VS Code and JetBrains attach to a language server
 
+Ticket: [How VS Code and JetBrains attach to a language server](https://linear.app/yeager-j/issue/PDX-4/how-vs-code-and-jetbrains-attach-to-a-language-server)
+
 Date of research: 2026-12-03. All sources were read on that date. A claim without a link comes from the line next to it.
 
 ## Short answer

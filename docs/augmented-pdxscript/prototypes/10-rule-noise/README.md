@@ -1,6 +1,6 @@
 # How noisy rule checks are on real script
 
-[Compare the findings](review.html) or [read all 43 findings on vanilla](results/vanilla-all-keep.tsv). This is a throwaway checker for the [Augmented PDXScript map](../../map.md).
+[Compare the findings](review.html) or [read all 43 findings on vanilla](results/vanilla-all-keep.tsv). This is a throwaway checker for the [Augmented PDXScript map](https://linear.app/yeager-j/issue/PDX-1/map-augmented-pdxscript).
 
 ## Results
 

@@ -1,6 +1,6 @@
 # Build-time inline scripts (historical experiment)
 
-See [Build-time generation](../../issues/19-build-time-generation.md) for the current examples.
+See [Build-time generation](https://linear.app/yeager-j/issue/PDX-20/build-time-generation) for the current examples.
 
 [Try the same examples with named templates](templates/README.md) to
 compare how the source reads without `each`, `require` or `emit`.

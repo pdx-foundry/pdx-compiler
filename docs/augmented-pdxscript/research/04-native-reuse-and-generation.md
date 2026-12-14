@@ -1,6 +1,6 @@
 # Native reuse and generation in Stellaris PDXScript
 
-Ticket: [What PDXScript already provides for reuse and generation](../issues/04-what-pdxscript-already-provides-for-reuse-and-generation.md)
+Ticket: [What PDXScript already provides for reuse and generation](https://linear.app/yeager-j/issue/PDX-7/what-pdxscript-already-provides-for-reuse-and-generation)
 
 ## Sources and method
 

@@ -1,6 +1,6 @@
 # Rust building blocks for a shared engine
 
-Ticket: [05 Rust building blocks for a shared engine](../issues/05-rust-building-blocks-for-a-shared-engine.md)
+Ticket: [Rust building blocks for a shared engine](https://linear.app/yeager-j/issue/PDX-9/rust-building-blocks-for-a-shared-engine)
 Date of research: 2026-12-03. Web access was available. Library facts come from the crates.io API and GitHub.
 Tool facts come from each project's `Cargo.toml` and source files on its default branch, read on this date.
 

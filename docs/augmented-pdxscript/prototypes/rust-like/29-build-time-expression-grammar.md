@@ -1,6 +1,6 @@
 # Build-time expression grammar
 
-Historical draft. See the [current map](../../map.md).
+Historical draft. See the [current map](https://linear.app/yeager-j/issue/PDX-1/map-augmented-pdxscript).
 
 ## Question
 
@@ -60,7 +60,7 @@ pub macro study_options(studies: list<Study>) {
 - Give each field and parameter a type. Functions declare a return type after `->` and return a final expression without a semicolon or use `return expr;`. Macros generate items and have no return type.
 - Types can name a built-in or a struct by path. Built-in forms include `list<Study>` and `id<technology>`. Defer user-defined generics. Omit `Result`, `Option` and `?` in the first release. Build failures produce diagnostics.
 - Use `::` for module paths and `.` for fields. A qualified path starts at a top-level module or an explicitly imported module name. Unqualified build-time names resolve locally, including imports. Game ids remain visible across the project.
-- `use` introduces a local name for a module or public declaration. Allow `as` aliases and grouped imports. Reject name collisions, wildcard imports and re-exports. There are no implicit imports. Only `module = ...` includes a module. Imports have no effect on build order, emitted files or the defining module of a macro's private helpers. [Feature-oriented source files and project layout](../../issues/16-feature-oriented-source-files-and-project-layout.md)
+- `use` introduces a local name for a module or public declaration. Allow `as` aliases and grouped imports. Reject name collisions, wildcard imports and re-exports. There are no implicit imports. Only `module = ...` includes a module. Imports have no effect on build order, emitted files or the defining module of a macro's private helpers. [Feature-oriented source files and project layout](https://linear.app/yeager-j/issue/PDX-14/feature-oriented-source-files-and-project-layout)
 
 ### Statements and calls
 
@@ -117,4 +117,4 @@ Arithmetic and logical binary operators group left to right. Do not chain compar
 
 ### Related decisions
 
-[Build-time type rules](30-build-time-type-rules.md) explains how the definition and assignment each check the token `id` above. [Built-in functions for generation](31-built-in-functions-for-generation.md) will specify the signatures of `concat` and the power helper. [Changes to the PDXScript parser](../../issues/33-changes-to-the-pdxscript-parser.md) covers syntax recognition and recovery in incomplete source.
+[Build-time type rules](30-build-time-type-rules.md) explains how the definition and assignment each check the token `id` above. [Built-in functions for generation](31-built-in-functions-for-generation.md) will specify the signatures of `concat` and the power helper. [Changes to the PDXScript parser](https://linear.app/yeager-j/issue/PDX-35/changes-to-the-pdxscript-parser) covers syntax recognition and recovery in incomplete source.

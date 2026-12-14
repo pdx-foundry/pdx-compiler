@@ -1,6 +1,6 @@
 # Earlier Rust-like build language
 
-These drafts preserve the design before the switch to [inline script templates](../../issues/19-build-time-generation.md). The [original Echo example](echo.pdx) uses this syntax.
+These drafts preserve the design before the switch to [inline script templates](https://linear.app/yeager-j/issue/PDX-20/build-time-generation). The [original Echo example](echo.pdx) uses this syntax.
 
 - [Build-time generation](19-build-time-generation.md)
 - [Build-time expression grammar](29-build-time-expression-grammar.md)

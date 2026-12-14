@@ -2,7 +2,7 @@
 
 PROTOTYPE. Throwaway. No compiler reads these files.
 
-Ticket: [How a feature looks in the augmented language](../../issues/08-how-a-feature-looks-in-the-augmented-language.md)
+Ticket: [How a feature looks in the augmented language](https://linear.app/yeager-j/issue/PDX-8/how-a-feature-looks-in-the-augmented-language)
 
 ## The feature
 

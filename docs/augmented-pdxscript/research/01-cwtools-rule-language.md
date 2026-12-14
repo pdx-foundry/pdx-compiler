@@ -1,6 +1,6 @@
 # What the cwtools rule language requires of a checker
 
-Ticket: [01](../issues/01-what-the-cwtools-rule-language-requires-of-a-checker.md). Date of research: 2026-12-03.
+Ticket: [What the cwtools rule language requires of a checker](https://linear.app/yeager-j/issue/PDX-2/what-the-cwtools-rule-language-requires-of-a-checker). Date of research: 2026-12-03.
 
 ## Short answer
 

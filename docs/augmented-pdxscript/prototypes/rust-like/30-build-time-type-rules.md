@@ -1,6 +1,6 @@
 # Build-time type rules
 
-Historical draft. See the [current map](../../map.md).
+Historical draft. See the [current map](https://linear.app/yeager-j/issue/PDX-1/map-augmented-pdxscript).
 
 ## Question
 
@@ -34,7 +34,7 @@ Build-time code uses `string` for both log messages and player-facing words. In 
 
 For an event option, `name = $("FASCINATING")` displays the literal word. `name = $(pdx(FASCINATING))` looks up the localization key. A `localization_key` value also selects a key. If the author writes `name = $(pdx(FASCINATNG))` and that key is absent, report “Unknown localization key FASCINATNG” at the misspelled token.
 
-The `text` parameter kind in [Scripted trigger and effect declarations](../../issues/25-scripted-trigger-and-effect-declarations.md) still describes localized script content.
+The `text` parameter kind in [Scripted trigger and effect declarations](https://linear.app/yeager-j/issue/PDX-24/scripted-trigger-and-effect-declarations) still describes localized script content.
 
 ### Numbers, records and lists
 

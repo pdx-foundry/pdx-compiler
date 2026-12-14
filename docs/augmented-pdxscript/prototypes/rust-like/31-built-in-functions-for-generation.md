@@ -1,6 +1,6 @@
 # Built-in functions for generation
 
-Historical draft. See the [current map](../../map.md).
+Historical draft. See the [current map](https://linear.app/yeager-j/issue/PDX-1/map-augmented-pdxscript).
 
 ## Question
 

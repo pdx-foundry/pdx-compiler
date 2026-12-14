@@ -1,6 +1,6 @@
 # Build-time generation
 
-Historical draft. See the [current map](../../map.md).
+Historical draft. See the [current map](https://linear.app/yeager-j/issue/PDX-1/map-augmented-pdxscript).
 
 ## Question
 
@@ -16,7 +16,7 @@ Decide:
 - How generated definitions get their ids and their text.
 - How the language server shows generated content (go to definition, errors inside a template).
 
-Inputs: [What PDXScript already provides for reuse and generation](../../issues/04-what-pdxscript-already-provides-for-reuse-and-generation.md), [How a feature looks in the augmented language](../../issues/08-how-a-feature-looks-in-the-augmented-language.md), and the SDK guide `guides/advantages-of-typescript.mdx`.
+Inputs: [What PDXScript already provides for reuse and generation](https://linear.app/yeager-j/issue/PDX-7/what-pdxscript-already-provides-for-reuse-and-generation), [How a feature looks in the augmented language](https://linear.app/yeager-j/issue/PDX-8/how-a-feature-looks-in-the-augmented-language), and the SDK guide `guides/advantages-of-typescript.mdx`.
 
 ## Answer
 
@@ -34,7 +34,7 @@ Include build-time generation in the first release. A technology ladder is one u
 
 - Infer local variable types and allow annotations. Functions and macros declare their parameter types. For `programs: list<Program>`, a row such as `Program { title: "Observatory", tech: pdx(tech_grant_observatory_1) }` supplies the fields directly. Check field names, required fields, and their types at that row. In `for program in programs`, infer `Program` for the loop variable. See [Build-time expression grammar](29-build-time-expression-grammar.md).
 - Distinguish game ids by kind, including `id<technology>` and `id<resource>`. A computed token such as `pdx($(prefix)_$(level))` can supply a definition key or initialize a typed id. See [Build-time type rules](30-build-time-type-rules.md). Collect the emitted definitions for the selected build before checking references, including forward references from handwritten source.
-- In a localization field, a computed `string` supplies inline text. A token or `localization_key` refers to an existing key. Apply the usual key derivation and translation rules. [Localization next to the definition](../../issues/15-localization-next-to-the-definition.md)
+- In a localization field, a computed `string` supplies inline text. A token or `localization_key` refers to an existing key. Apply the usual key derivation and translation rules. [Localization next to the definition](https://linear.app/yeager-j/issue/PDX-19/localization-next-to-the-definition)
 
 ### Build settings and editor behavior
 

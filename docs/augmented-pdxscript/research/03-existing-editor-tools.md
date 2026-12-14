@@ -1,5 +1,7 @@
 # Existing editor tools: CWTools and Paradox Language Support
 
+Ticket: [How CWTools and Paradox Language Support work today](https://linear.app/yeager-j/issue/PDX-5/how-cwtools-and-paradox-language-support-work-today)
+
 Research date: 2026-12-03. Web access worked. All facts below come from primary sources (the tools' source code, manifests, release lists, and issue trackers). Each fact has a source. The section "Analysis" is reasoning, not sourced fact.
 
 Short names used here:
