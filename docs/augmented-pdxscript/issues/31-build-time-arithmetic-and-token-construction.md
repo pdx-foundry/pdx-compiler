@@ -7,6 +7,6 @@ Map: [Augmented PDXScript](../map.md)
 
 ## Question
 
-Which operations can authors use inside `@[ ... ]`, tokens and quoted text? Trace `@[ $base_cost$ * $level$ ]`, `@[ $level$ + 1 ]`, `$ID$_$level$` and `"$name$ $level$"` in [Eleven Seconds Early](../echo.pdx). Show how to double a cost at each level.
+Which operations can authors use in build-time expressions, including interpolation in tokens and quoted text? Trace `($base_cost * $level)`, `($level + 1)`, `!{$ID}_!{$level}` and `"!{$name} !{$level}"` in [Eleven Seconds Early](../echo.pdx). Show how to double a cost at each level.
 
-Specify precedence, conversions, rounding, overflow, division by zero and whether arithmetic can occur inside a token. Decide when the compiler evaluates math and when Stellaris receives native inline math. Show the diagnostic when substitution produces more than one token and how to preserve literal localization references.
+Specify precedence, conversions, rounding, overflow and division by zero. Apply [Build-time syntax and expansion rules](29-build-time-syntax-and-expansion-rules.md) to `tech_echo_!{$level + 1}` and `"Level !{$level + 1}"`. Which values can form part of a token or a string? Show the diagnostic when interpolation would produce more than one token. Keep native `@[ ... ]` arithmetic and `$tech_space_science_1$` localization references intact.

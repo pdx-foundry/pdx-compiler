@@ -109,6 +109,8 @@ This map builds no product code. It produces decisions and throwaway prototypes 
 
 - [Iteration and conditional compilation](issues/42-iteration-and-conditional-compilation.md) — Loops visit ordered entries, value lists and integer ranges. Build conditions select what expands. `break!` and `continue!` stay within the same macro and PDXScript block.
 
+- [Build-time syntax and expansion rules](issues/29-build-time-syntax-and-expansion-rules.md) — `$name` preserves the value's type. `!{...}` constructs text or tokens. Nested calls, loops and conditions expand complete items in source order.
+
 ## Not yet specified
 
 - **Asset checks.** How source files refer to textures, meshes, and sounds, and which of these references are checked.

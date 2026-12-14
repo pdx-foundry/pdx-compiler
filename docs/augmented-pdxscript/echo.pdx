@@ -30,7 +30,7 @@ ship_event = {
     }
     immediate = {
         from = { save_event_target_as = echo_source }
-        if! config.debug {
+        if! $config.debug {
             event_target:echo_source = { log = "Echo detected in [This.GetName]" }
         }
         fromfrom = {
@@ -58,9 +58,9 @@ country_event = {
     option = { name = "Let the ship respond." study! = tech_automated_exploration }
 }
 
-macro study(tech: technology) {
-    trigger = { NOT = { has_technology = $tech$ } }
-    give_tech_option_or_progress_effect = { TECH = $tech$ }
+macro study($tech: technology) {
+    trigger = { NOT = { has_technology = $tech } }
+    give_tech_option_or_progress_effect = { TECH = $tech }
 }
 
 # 3 · Most replies meet silence. One in four gets an answer.
@@ -81,38 +81,38 @@ country_event = {
 tech_echo: ladder! = {
     name = "Echo Cartography"
     levels = 3
-    base_cost = config.base_cost
+    base_cost = $config.base_cost
 }
 
 # Other modules can use echo::ladder! with their own settings.
 pub macro ladder(
-    name: string,
-    levels: int,
-    base_cost: int,
-    level: int = 1,
-    previous: technology = tech_space_science_1
+    $name: string,
+    $levels: int,
+    $base_cost: int,
+    $level: int = 1,
+    $previous: technology = tech_space_science_1
 ) {
-    $ID$_$level$: technology = {
-        name = "$name$ $level$"
+    !{$ID}_!{$level}: technology = {
+        name = "!{$name} !{$level}"
         desc = "With $tech_space_science_1$, we can map a star before its light arrives."
         area = physics
-        tier = $level$
+        tier = $level
         category = { computing }
         icon = tech_space_science_1
-        prerequisites = { $previous$ }
-        cost = @[ $base_cost$ * $level$ ]
+        prerequisites = { $previous }
+        cost = ($base_cost * $level)
         weight = 60
         potential = { has_country_flag = echo_heard }
         modifier = { science_ship_survey_speed = 0.10 }
     }
 
-    if! $level$ < $levels$ {
-        $ID$: ladder! = {
-            name = $name$
-            levels = $levels$
-            base_cost = $base_cost$
-            level = @[ $level$ + 1 ]
-            previous = $ID$_$level$
+    if! $level < $levels {
+        $ID: ladder! = {
+            name = $name
+            levels = $levels
+            base_cost = $base_cost
+            level = ($level + 1)
+            previous = !{$ID}_!{$level}
         }
     }
 }

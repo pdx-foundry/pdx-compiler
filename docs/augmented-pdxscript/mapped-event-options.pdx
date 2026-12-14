@@ -47,17 +47,17 @@ type RewardOption = {
 }
 
 macro reward_options(
-    trigger: trigger<country>,
-    options: entries<token, RewardOption>
+    $trigger: trigger<country>,
+    $options: entries<token, RewardOption>
 ) {
-    for! key, choice in $options$ {
+    for! $key, $choice in $options {
         option = {
             name = {
-                key = signals_in_the_dust_signal.1.$ID$_$key$
-                english = $choice.name$
+                key = signals_in_the_dust_signal.1.!{$ID}_!{$key}
+                english = $choice.name
             }
-            trigger = $trigger$
-            add_resource = $choice.reward$
+            trigger = $trigger
+            add_resource = $choice.reward
         }
     }
 }

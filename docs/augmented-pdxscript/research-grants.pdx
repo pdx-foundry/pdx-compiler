@@ -25,18 +25,18 @@ type Grant = {
 }
 
 macro funding_options(
-    programs: entries<technology, string>,
-    grants: entries<token, Grant>
+    $programs: entries<technology, string>,
+    $grants: entries<token, Grant>
 ) {
-    for! tech, program in $programs$ {
-        for! key, grant in $grants$ {
+    for! $tech, $program in $programs {
+        for! $key, $grant in $grants {
             option = {
                 name = {
-                    key = $ID$.$tech$_$key$
-                    english = "$program$ — $grant.name$"
+                    key = !{$ID}.!{$tech}_!{$key}
+                    english = "!{$program} — !{$grant.name}"
                 }
-                trigger = { has_technology = $tech$ }
-                add_resource = $grant.reward$
+                trigger = { has_technology = $tech }
+                add_resource = $grant.reward
             }
         }
     }

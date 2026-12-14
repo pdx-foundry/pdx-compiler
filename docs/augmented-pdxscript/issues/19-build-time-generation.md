@@ -30,20 +30,20 @@ Include build-time generation in the first release. Use PDXScript macros, ordere
 
 Declare a macro with `macro`. A trailing `!` marks a compiler operation. Write the script to generate directly in the body. A call expands in place in the calling module. Ordinary `inline_script = ...` still runs at game load. Ordinary triggers, effects and `if` keep their game meaning.
 
-- [Eleven Seconds Early](../echo.pdx) uses `study! = tech_echo_1` to share part of an option. The labeled call `tech_echo: ladder! = { ... }` binds `$ID$` to `tech_echo`. Each call defines `$ID$_$level$` and passes that id as the next call's prerequisite. With three levels and a base cost of 2000, the costs are 2000, 4000 and 6000. The first prerequisite is `tech_space_science_1`. Later levels require `tech_echo_1` and `tech_echo_2` respectively. Recursion has a maximum call depth.
+- [Eleven Seconds Early](../echo.pdx) uses `study! = tech_echo_1` to share part of an option. The labeled call `tech_echo: ladder! = { ... }` binds `$ID` to `tech_echo`. Each call defines `!{$ID}_!{$level}` and passes that id as the next call's prerequisite. With three levels and a base cost of 2000, the costs are 2000, 4000 and 6000. The first prerequisite is `tech_space_science_1`. Later levels require `tech_echo_1` and `tech_echo_2` respectively. Recursion has a maximum call depth.
 - [A Signal in the Dust](../mapped-event-options.pdx) passes a trigger and a block of options. Each `for!` iteration copies the trigger into one option. Stellaris evaluates it during play. The label and option key give each translation a stable key even if the author reorders the options.
 - [Research grants](../research-grants.pdx) pairs every program with every grant. Nested loops preserve source order, including repeated keys. Adding a third grant to two programs changes four options to six.
 
 ### Types, ids and text
 
-Parameter types are optional. Infer missing types from use where possible. The same call works with `study(tech)` and `study(tech: technology)`. An annotation such as `entries<technology, string>` checks each key as a technology and each value as a string. Collect all generated definitions in the selected build before checking references, including forward references from hand-written script.
+Parameter types are optional. Infer missing types from use where possible. The same call works with `study($tech)` and `study($tech: technology)`. An annotation such as `entries<technology, string>` checks each key as a technology and each value as a string. Collect all generated definitions in the selected build before checking references, including forward references from hand-written script.
 
 In a localization field, a string supplies inline text. A token or `localization_key` refers to an existing key. Apply the usual [localization rules](15-localization-next-to-the-definition.md).
 
 ### Build settings and editor behavior
 
-- Each author-named `[build.<name>]` table in `pdx.toml` introduces a read-only record named `<name>`. For example, `[build.config]` can supply `config.base_cost`, and `[build.feature_flags]` can supply `feature_flags.debug_events`. Infer field types from the TOML defaults. Report unknown fields and same-scope name collisions. The compiler and editor use the same defaults and explicit overrides.
-- Check names, fields, and types in both branches of a `if!`. Check the existence of generated game ids against the selected build. An event and its on-action entry can both be debug-only.
+- Each author-named `[build.<name>]` table in `pdx.toml` introduces a read-only record named `<name>`. For example, `[build.config]` can supply `$config.base_cost`, and `[build.feature_flags]` can supply `$feature_flags.debug_events`. Infer field types from the TOML defaults. Report unknown fields and same-scope name collisions. The compiler and editor use the same defaults and explicit overrides.
+- Check names, fields, and types in both branches of an `if!`. Check the existence of generated game ids against the selected build. An event and its on-action entry can both be debug-only.
 - Go to definition on a generated id opens the macro call that produced it. Offer the definition in the macro body as a second target and show the iteration value or recursive arguments. For a bad input, mark the argument or table cell the author can fix and link to its use. For a mistake in the macro body, mark the source once across expansions.
 
 ### Remaining decisions

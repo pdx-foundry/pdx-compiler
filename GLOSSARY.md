@@ -11,7 +11,7 @@ _Avoid_: template, inline script
 
 An **inline script** is a native script file that Stellaris inserts at an `inline_script = ...` call when it loads the mod.
 
-A **call label** supplies `$ID$` inside a **macro**. In `tech_echo: ladder! = { ... }`, the label is `tech_echo`, and the **macro** chooses which game ids to define.
+A **call label** supplies `$ID` inside a **macro**. In `tech_echo: ladder! = { ... }`, the label is `tech_echo`, and the **macro** chooses which game ids to define.
 
 An **entries block** (`entries<K, V>`) holds key and value pairs in source order. Keys can repeat.
 
@@ -38,6 +38,10 @@ A **token** (`token`) is a single unquoted script value that can also form part 
 A **script block argument** supplies script to a **macro**, such as a country trigger to copy into several event options.
 
 A **string** (`string`) is character data. A string in a log field supplies a log message. A string in a localization field supplies **inline text**.
+
+A **build-time expression** supplies a typed value when the mod is built. A variable reference can supply an entire **entries block**. A calculation can supply a technology cost.
+
+**Build-time interpolation** (`!{...}`) inserts the result of a **build-time expression** into a **string** or **token**. For example, a level number can form part of a technology name or its **game id**.
 
 A **declared scope** is the set of types a modder allows for one scope slot in a **script signature**. For example, the **current scope** can be a country or a planet while `FROM` must be a system.
 

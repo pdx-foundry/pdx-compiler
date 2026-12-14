@@ -26,8 +26,8 @@ Inputs: [How CWTools and Paradox Language Support work today](03-how-cwtools-and
 Every first-release mod can be checked and built without an installed game. The compiler and language server use the same standard library. The core library supplies built-in types and operations for the compiler version. The Stellaris library supplies vanilla definitions for a particular game version. The tool bundles a tested Stellaris library, so the default works offline.
 
 ```pdx
-macro study(tech: technology) {
-    trigger = { NOT = { has_technology = $tech$ } }
+macro study($tech: technology) {
+    trigger = { NOT = { has_technology = $tech } }
 }
 
 # Inside an event option

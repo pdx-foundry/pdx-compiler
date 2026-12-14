@@ -11,7 +11,7 @@ Which changes does `pdxscript-rs` need to produce a lossless `rowan` tree in pla
 
 Show how both modes preserve a native script with comments and how augmented mode handles an unfinished `cost =` followed by `tier = 2`. Include the syntax for macro declarations, calls, loops and conditions.
 
-Distinguish native inline scripts from macro declarations. Preserve native parameters and localization references while parsing `$ID$_$level$`, `$choice.reward$` and `@[ $level$ + 1 ]`. Show recovery for a missing closing delimiter. Keep parsing independent of placement.
+Distinguish native inline scripts from macro declarations. Preserve native parameters and localization references while parsing `!{$ID}_!{$level}`, `$choice.reward` and `($level + 1)`. Show recovery for a missing closing delimiter. Keep parsing independent of placement.
 
 Cover [Build-time syntax and expansion rules](29-build-time-syntax-and-expansion-rules.md), [Optional types and type inference](30-optional-types-and-type-inference.md), [Build-time arithmetic and token construction](31-build-time-arithmetic-and-token-construction.md) and [Script blocks as macro arguments](40-script-blocks-as-template-arguments.md).
 

@@ -8,7 +8,7 @@ Map: [Augmented PDXScript](../map.md)
 
 ## Question
 
-How does the checker infer omitted parameter types and validate explicit ones? Compare `macro study(tech)` with `macro study(tech: technology)` in [Eleven Seconds Early](../echo.pdx). Show how `has_technology = $tech$` guides completion and a diagnostic at `study! = tech_ehco_1`. Cover conflicting uses, unconstrained parameters, recursive calls, defaults and TOML settings.
+How does the checker infer omitted parameter types and validate explicit ones? Compare `macro study($tech)` with `macro study($tech: technology)` in [Eleven Seconds Early](../echo.pdx). Show how `has_technology = $tech` guides completion and a diagnostic at `study! = tech_ehco_1`. Cover conflicting uses, unconstrained parameters, recursive calls, defaults and TOML settings.
 
 Trace `entries<token, RewardOption>` in [A Signal in the Dust](../mapped-event-options.pdx). Specify inference for empty and mixed blocks, loop bindings and the relation of `number` to `int` and `float`. Compare the vocabulary in [Scripted trigger and effect declarations](25-scripted-trigger-and-effect-declarations.md). Leave script placement to [Script blocks as macro arguments](40-script-blocks-as-template-arguments.md).
 
