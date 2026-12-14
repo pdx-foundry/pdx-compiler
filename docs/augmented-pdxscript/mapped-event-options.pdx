@@ -1,0 +1,63 @@
+# A SIGNAL IN THE DUST  ·  The SDK's twelve-option country event
+# Stellaris evaluates the trigger on each generated option.
+
+output_name = signals_in_the_dust_signal
+namespace = signals_in_the_dust_signal
+
+country_event = {
+    id = signals_in_the_dust_signal.1
+    title = "A Signal in the Dust"
+    desc = "An ancient relay offers twelve paths, but only four suit the minds receiving its call."
+    is_triggered_only = yes
+
+    regular: reward_options! = {
+        trigger = { is_hive_empire = no is_machine_empire = no }
+        options = {
+            horizon_corps        = { name = "Fund the Horizon Corps."              reward = { influence = 25 } }
+            stellar_archives     = { name = "Open the Stellar Archives."           reward = { unity = 100 } }
+            frontier_markets     = { name = "Seed the Frontier Markets."           reward = { energy = 250 } }
+            expedition_foundries = { name = "Stockpile alloys for the expedition." reward = { alloys = 100 } }
+        }
+    }
+
+    hive: reward_options! = {
+        trigger = { is_hive_empire = yes }
+        options = {
+            listening_tendrils   = { name = "Extend the Listening Tendrils."       reward = { influence = 25 } }
+            ancestral_memory     = { name = "Join the Ancestral Memory."           reward = { unity = 100 } }
+            outer_nests          = { name = "Feed the Outer Nests."                reward = { food = 250 } }
+            brood_carapace       = { name = "Harden the Brood Carapace."           reward = { alloys = 100 } }
+        }
+    }
+
+    machine: reward_options! = {
+        trigger = { is_machine_empire = yes }
+        options = {
+            prediction_mesh      = { name = "Expand the Prediction Mesh."          reward = { influence = 25 } }
+            cold_storage         = { name = "Commit the pattern to Cold Storage."  reward = { unity = 100 } }
+            relay_grid           = { name = "Overclock the Relay Grid."            reward = { energy = 250 } }
+            survey_frames        = { name = "Print Redundant Survey Frames."       reward = { alloys = 100 } }
+        }
+    }
+}
+
+type RewardOption = {
+    name: string
+    reward: entries<resource, number>
+}
+
+macro reward_options(
+    trigger: trigger<country>,
+    options: entries<token, RewardOption>
+) {
+    for! key, choice in $options$ {
+        option = {
+            name = {
+                key = signals_in_the_dust_signal.1.$ID$_$key$
+                english = $choice.name$
+            }
+            trigger = $trigger$
+            add_resource = $choice.reward$
+        }
+    }
+}

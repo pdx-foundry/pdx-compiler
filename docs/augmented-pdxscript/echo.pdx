@@ -1,6 +1,6 @@
 # ELEVEN SECONDS EARLY  ·  A Stellaris mod in augmented PDXScript
 # One source file produces events, on-actions, technologies and localization.
-# Design preview. The exact build-time grammar is still open.
+# A trailing ! marks work done by the compiler.
 # src/mod.pdx includes this file with:  module = echo
 # pdx.toml supplies base_cost = 2000 and debug = false under [build.config].
 
@@ -12,8 +12,7 @@ event_target = { name = echo_source scope = system }
 # 1 · A science ship entering a new system picks up a transmission.
 on_entering_system_first_time = { events = { echo.1 } }
 
-# The compiler infers country scope and checks the FLAG argument at each call.
-echo_can_listen: scripted_trigger = {
+scripted_trigger echo_can_listen<country>(FLAG: country_flag) {
     has_technology = tech_space_science_1
     NOT = { has_country_flag = $FLAG$ }
 }
@@ -31,10 +30,8 @@ ship_event = {
     }
     immediate = {
         from = { save_event_target_as = echo_source }
-        build! {
-            if config.debug {
-                emit { event_target:echo_source = { log = "Echo detected in [This.GetName]" } }
-            }
+        if! config.debug {
+            event_target:echo_source = { log = "Echo detected in [This.GetName]" }
         }
         fromfrom = {
             set_country_flag = echo_heard
@@ -57,22 +54,13 @@ country_event = {
         fire_on_action = { on_action = echo_replied }
     }
 
-    # The compiler writes two options. Stellaris evaluates their triggers in play.
-    build! {
-        let studies: list<Study> = [
-            { label = "Trace the signal."      tech = tech_echo_1 }
-            { label = "Let the ship respond."  tech = tech_automated_exploration }
-        ]
-        for study in studies {
-            emit {
-                option = {
-                    name = $(study.label)
-                    trigger = { NOT = { has_technology = $(study.tech) } }
-                    give_tech_option_or_progress_effect = { TECH = $(study.tech) }
-                }
-            }
-        }
-    }
+    option = { name = "Trace the signal." study! = tech_echo_1 }
+    option = { name = "Let the ship respond." study! = tech_automated_exploration }
+}
+
+macro study(tech: technology) {
+    trigger = { NOT = { has_technology = $tech$ } }
+    give_tech_option_or_progress_effect = { TECH = $tech$ }
 }
 
 # 3 · Most replies meet silence. One in four gets an answer.
@@ -90,34 +78,44 @@ country_event = {
 }
 
 # 4 · Generate tech_echo_1 → tech_echo_2 → tech_echo_3 at build time.
-# Another module can call echo::ladder! with its own prefix and name.
-record Study { label: text tech: id<technology> }
-fn cost(base, level) { return base * level }
-
-pub macro ladder(prefix, title, levels, base) {
-    let previous: id<technology> = tech_space_science_1
-    for level in 1..=levels {
-        let id: id<technology> = concat(prefix, "_", level)
-        emit {
-            $(id): technology = {
-                name = $(concat(title, " ", level))
-                desc = "With $tech_space_science_1$, we can map a star before its light arrives."
-                area = physics
-                tier = $(level)
-                category = { computing }
-                icon = tech_space_science_1
-                prerequisites = { $(previous) }
-                cost = $(cost(base, level))
-                weight = 60
-                potential = { has_country_flag = echo_heard }
-                modifier = { science_ship_survey_speed = 0.10 }
-            }
-        }
-        previous = id
-    }
+tech_echo: ladder! = {
+    name = "Echo Cartography"
+    levels = 3
+    base_cost = config.base_cost
 }
 
-ladder!("tech_echo", "Echo Cartography", 3, config.base_cost)
+# Other modules can use echo::ladder! with their own settings.
+pub macro ladder(
+    name: string,
+    levels: int,
+    base_cost: int,
+    level: int = 1,
+    previous: technology = tech_space_science_1
+) {
+    $ID$_$level$: technology = {
+        name = "$name$ $level$"
+        desc = "With $tech_space_science_1$, we can map a star before its light arrives."
+        area = physics
+        tier = $level$
+        category = { computing }
+        icon = tech_space_science_1
+        prerequisites = { $previous$ }
+        cost = @[ $base_cost$ * $level$ ]
+        weight = 60
+        potential = { has_country_flag = echo_heard }
+        modifier = { science_ship_survey_speed = 0.10 }
+    }
+
+    if! $level$ < $levels$ {
+        $ID$: ladder! = {
+            name = $name$
+            levels = $levels$
+            base_cost = $base_cost$
+            level = @[ $level$ + 1 ]
+            previous = $ID$_$level$
+        }
+    }
+}
 
 # Two optional fixes for faulty game rules, shown separately from the story.
 # In an army cost trigger, assert the scope at one use:

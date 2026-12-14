@@ -1,0 +1,61 @@
+# A SIGNAL IN THE DUST  ·  The SDK's twelve-option country event
+# Design example. The compiler expands the rows. Stellaris tests each option's trigger.
+
+output_name = signals_in_the_dust_signal
+namespace = signals_in_the_dust_signal
+
+country_event = {
+    id = signals_in_the_dust_signal.1
+    title = "A Signal in the Dust"
+    desc = "An ancient relay offers twelve paths, but only four suit the minds receiving its call."
+    is_triggered_only = yes
+
+    build! {
+        # Optional checks for this event's design.
+        require = {
+            KIND = { once_each = { regular hive machine } }
+            each = {
+                count = 4
+                RESOURCE = { one_of = { alloys energy food influence unity } }
+            }
+        }
+
+        each = {
+            KIND = regular
+            CONDITION = { is_hive_empire = no is_machine_empire = no }
+
+            each = { KEY = horizon_corps        LABEL = "Fund the Horizon Corps."              RESOURCE = influence AMOUNT =  25 }
+            each = { KEY = stellar_archives     LABEL = "Open the Stellar Archives."           RESOURCE = unity     AMOUNT = 100 }
+            each = { KEY = frontier_markets     LABEL = "Seed the Frontier Markets."           RESOURCE = energy    AMOUNT = 250 }
+            each = { KEY = expedition_foundries LABEL = "Stockpile alloys for the expedition." RESOURCE = alloys    AMOUNT = 100 }
+        }
+
+        each = {
+            KIND = hive
+            CONDITION = { is_hive_empire = yes }
+
+            each = { KEY = listening_tendrils   LABEL = "Extend the Listening Tendrils."       RESOURCE = influence AMOUNT =  25 }
+            each = { KEY = ancestral_memory     LABEL = "Join the Ancestral Memory."           RESOURCE = unity     AMOUNT = 100 }
+            each = { KEY = outer_nests          LABEL = "Feed the Outer Nests."                RESOURCE = food      AMOUNT = 250 }
+            each = { KEY = brood_carapace       LABEL = "Harden the Brood Carapace."           RESOURCE = alloys    AMOUNT = 100 }
+        }
+
+        each = {
+            KIND = machine
+            CONDITION = { is_machine_empire = yes }
+
+            each = { KEY = prediction_mesh      LABEL = "Expand the Prediction Mesh."          RESOURCE = influence AMOUNT =  25 }
+            each = { KEY = cold_storage         LABEL = "Commit the pattern to Cold Storage."  RESOURCE = unity     AMOUNT = 100 }
+            each = { KEY = relay_grid           LABEL = "Overclock the Relay Grid."            RESOURCE = energy    AMOUNT = 250 }
+            each = { KEY = survey_frames        LABEL = "Print Redundant Survey Frames."       RESOURCE = alloys    AMOUNT = 100 }
+        }
+
+        emit = {
+            option = {
+                name = { key = signals_in_the_dust_signal.1.$KIND$_$KEY$ english = $LABEL$ }
+                trigger = $CONDITION$
+                add_resource = { $RESOURCE$ = $AMOUNT$ }
+            }
+        }
+    }
+}

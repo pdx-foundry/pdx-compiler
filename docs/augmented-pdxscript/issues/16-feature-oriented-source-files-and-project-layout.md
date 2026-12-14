@@ -41,7 +41,7 @@ module = technologies
 
 The entry resolves top-level modules relative to its directory. Here the compiler finds `src/resonance.pdx`, then `src/resonance/events.pdx` and `src/resonance/technologies.pdx`. Moving the entry from `src/mod.pdx` to `src/galaxy.pdx` keeps those paths valid. The build follows declarations. The editor can flag an undeclared file such as `src/resonance/draft.pdx` as outside the build.
 
-Game ids are visible across the mod, including its hand-written files. The language has no imports. Revisit imports if a concrete need arises during development.
+Game ids are visible across the mod, including its hand-written files. Only `module = ...` adds a module to the build. A macro call leaves module selection and order unchanged. Generated items belong to the calling module. See [Macro declarations and invocation](41-inline-script-declarations-and-invocation.md).
 
 ### Emitted files
 

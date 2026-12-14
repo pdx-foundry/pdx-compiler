@@ -29,6 +29,8 @@ This map builds no product code. It produces decisions and throwaway prototypes 
 - **Tools.** One language server that speaks the Language Server Protocol. Editor plugins are thin clients of it. The two editors are VS Code and JetBrains.
 - **Audience.** Public release to other modders.
 
+**Language examples.** [Eleven Seconds Early](echo.pdx) shows a recursive technology ladder. [A Signal in the Dust](mapped-event-options.pdx) shares triggers across twelve options. [Research grants](research-grants.pdx) combines two tables. The [Rust-like design](prototypes/rust-like/README.md) and [earlier inline scripts](prototypes/inline-scripts/README.md) are historical experiments.
+
 **Terms.**
 
 - *Source file*: a file in the augmented language.
@@ -85,7 +87,7 @@ This map builds no product code. It produces decisions and throwaway prototypes 
 
 - [On-action wiring](issues/18-on-action-wiring.md) — Top-level hook blocks contribute ordinary and weighted events in module order. Repeated blocks combine in Stellaris. Calls to custom hooks are checked against the attached events.
 
-- [Build-time generation](issues/19-build-time-generation.md) — Inline build blocks and named macros generate checked PDXScript from loops, typed data, and project settings. The editor traces generated entries back to source.
+- [Build-time generation](issues/19-build-time-generation.md) — Macros support optional types, ordered loops, build conditions and bounded recursion. The editor traces generated entries to source.
 
 - [Rule data supply](issues/20-rule-data-supply.md) — The compiler and language server bundle tested rules from DragonKnightOfBreeze. Projects can pin a commit and download it on request. Each process parses the rules once.
 
@@ -93,19 +95,36 @@ This map builds no product code. It produces decisions and throwaway prototypes 
 
 - [Engine architecture shared by the compiler and the language server](issues/22-engine-architecture-shared-by-the-compiler-and-the-language-server.md) — One Rust engine uses lossless `rowan` trees and Salsa for incremental analysis. The editor can use partial results. Only a checked mod can be rendered.
 
+- [Language server features for the first version](issues/23-language-server-features-for-the-first-version.md) — Editors and coding agents share one standalone server. Build diagnostics and navigation first, then completion, previews and editing tools.
+
+- [Editor plugins and life next to existing tools](issues/24-editor-plugins-and-life-next-to-existing-tools.md) — Both plugins provide editing features only in `.pdx` files. Project checks, Find References and safe renames also cover hand-written game script.
+
+- [Scripted trigger and effect declarations](issues/25-scripted-trigger-and-effect-declarations.md) — Native definitions infer their signatures. Function declarations can specify scopes, typed parameters and defaults. Calls keep PDXScript syntax and can supply trigger and effect blocks.
+
+- [Other mods and external id declarations](issues/26-other-mods-and-external-id-declarations.md) — Check references against local mods, installed Workshop items or portable dependency libraries. External declarations supply missing ids and optional signatures without affecting game load order.
+
+- [Reading Stellaris localization files](issues/27-reading-stellaris-localization-files.md) — One reader checks language headers against filenames and recovers after malformed entries. Portable libraries list the languages available for each key.
+
+- [Macro declarations and invocation](issues/41-inline-script-declarations-and-invocation.md) — Macros bind their own labels and defaults. They resolve private names where declared and generate script where called.
+
+- [Iteration and conditional compilation](issues/42-iteration-and-conditional-compilation.md) — Loops visit ordered entries, value lists and integer ranges. Build conditions select what expands. `break!` and `continue!` stay within the same macro and PDXScript block.
+
 ## Not yet specified
 
 - **Asset checks.** How source files refer to textures, meshes, and sounds, and which of these references are checked.
-- **Compiler commands and safe writing.** Which commands the compiler has (check, build, install, watch), how to request downloads and generation under [Rule data supply](issues/20-rule-data-supply.md) and [Vanilla data supply](issues/21-vanilla-data-supply.md), how it writes the emitted mod without damage to files that it does not own, and how the emitted PDXScript is formatted.
+- **Compiler commands and safe writing.** Which commands the compiler has (check, build, install, watch), how to request downloads and generation under [Rule data supply](issues/20-rule-data-supply.md), [Vanilla data supply](issues/21-vanilla-data-supply.md) and [Other mods and external id declarations](issues/26-other-mods-and-external-id-declarations.md), how it writes the emitted mod without damage to files that it does not own, and how the emitted PDXScript is formatted.
 - **Game errors back to source.** How a line in the game's `error.log`, which names an emitted file, points back to a source file.
-- **Formatter.** If the tool formats source files, and by which rules.
-- **Distribution.** How the compiler, the language server, and the editor plugins get to users, and how versions of the tool match versions of the game.
 - **User documentation.** What documentation a public release needs.
 - **Quality gates for the tool.** How the compiler is tested against vanilla files and real mods.
 - **Specification and build order.** The last step: assemble the resolved tickets into the specification, the architecture, and the build order.
 
 ## Out of scope
 
+- **General-purpose build code** — Keep generation in PDXScript. Exclude embedded Rust or TypeScript execution, mutable variables, reassignment, general-purpose functions and return values.
+- **User-defined generics and recoverable build errors** — Defer generic declarations, `Result`, `Option` and `?`. Built-in types such as `entries<technology, string>` remain available.
+- **Independent script values and custom validation** — Macros can accept script blocks. Storing script as a first-class value and writing custom checks such as `require` are outside the first release.
+
+- **Strict mode** — The first release uses the existing [build policy](issues/13-strictness-escape-hatches-and-wrong-rules.md). An option to make unresolved checks stop a build can wait until after release.
 - [Patching vanilla definitions](issues/28-patching-vanilla-definitions.md) — Compiler-assisted patches need complete game definitions. First-release builds must work without Stellaris. Hand-written replacements remain supported.
 - **Test interpreter** (the `sdk-testing` simulator): a tool around the language, not the language.
 - **Solar-system previews**: a tool around the language.

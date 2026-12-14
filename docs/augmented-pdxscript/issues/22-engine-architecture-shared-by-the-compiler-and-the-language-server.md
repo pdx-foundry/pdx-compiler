@@ -46,8 +46,8 @@ These are logical stages. Salsa determines which computations an edit requires.
 
 1. **Load.** Supply all inputs to analysis in memory. The engine never reads the filesystem. Reuse the parsed rule revision across edits and derive the effective rules for the project. See [Rule data supply](20-rule-data-supply.md) and [Vanilla data supply](21-vanilla-data-supply.md).
 2. **Parse.** Keep a syntax tree for each file. Recover from errors so later entries remain available to the editor.
-3. **Check build-time code.** Resolve names and check declarations, expressions, helper calls, settings and both branches of each build-time conditional.
-4. **Expand.** Evaluate the selected settings, loops and macro calls. Put generated entries in source order alongside handwritten entries. Share origin records that trace each generated entry through nested calls, iteration values, arguments and original expressions. See [Build-time generation](19-build-time-generation.md).
+3. **Check build-time code.** Resolve names and check macro declarations, arguments, substitutions, settings and both branches of each build-time conditional.
+4. **Expand.** Evaluate the selected settings, loops and macro calls. Put generated entries in source order alongside handwritten entries. Share origin records that trace each generated entry through nested calls, iteration values, arguments and source entries. See [Build-time generation](19-build-time-generation.md).
 5. **Index.** Collect all identifiable definitions in the selected build, including incomplete definitions. A missing field in `tech_resonance_1` must not cause a false unknown-reference error in a technology that names it as a prerequisite.
 6. **Interpret.** Use the active rule model to refine fields and values. Apply matching subtypes and check required fields, repetition and value forms. Preserve ordered entries and their locations.
 7. **Resolve and check.** Resolve references by kind against the complete index and external inputs. Check scopes, scripted parameters, event contracts, on-actions and localization.
@@ -55,6 +55,14 @@ These are logical stages. Salsa determines which computations an edit requires.
 9. **Construct a checked mod.** Only analysis can construct a `CheckedMod`. Every blocking error must be resolved before this step succeeds.
 10. **Render.** `pdx-emit` accepts only a `CheckedMod` and returns a `RenderedMod` with the planned contents. It preserves the original bytes of pass-through files.
 11. **Write.** The write or install operation places the rendered files on disk. A check can stop before rendering.
+
+### Generating and placing script
+
+First expand a macro into ordered, structured script items with their source origins. Then place those items in the enclosing block at the call site. A stream of items is sufficient. Only rendering turns them into file text.
+
+Resolve macro-local names where the macro is defined. Check generated items against the rules and game scope where they are placed. Keep both locations for diagnostics. See [Script blocks as macro arguments](40-script-blocks-as-template-arguments.md) for caller-supplied blocks and [Recursive expansion and execution limits](43-recursive-expansion-and-execution-limits.md) for expansion limits.
+
+Call `reward_options!` from [A Signal in the Dust](../mapped-event-options.pdx) in a country event and again inside its `trigger`. The first call adds options in row order. Only the second should report that `option` is invalid there. Mark that call and link to the macro body.
 
 ### What the types guarantee
 

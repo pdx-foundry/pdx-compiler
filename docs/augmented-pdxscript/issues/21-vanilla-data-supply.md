@@ -23,15 +23,18 @@ Inputs: [How CWTools and Paradox Language Support work today](03-how-cwtools-and
 
 ### Checking and building without Stellaris
 
-Every first-release mod can be checked and built without an installed game. The compiler and language server use the same standard library. The core library supplies build-time types and functions for the compiler version. The Stellaris library supplies vanilla definitions for a particular game version. The tool bundles a tested Stellaris library, so the default works offline.
+Every first-release mod can be checked and built without an installed game. The compiler and language server use the same standard library. The core library supplies built-in types and operations for the compiler version. The Stellaris library supplies vanilla definitions for a particular game version. The tool bundles a tested Stellaris library, so the default works offline.
 
 ```pdx
-build! {
-    let foundation: id<technology> = tech_space_science_1
+macro study(tech: technology) {
+    trigger = { NOT = { has_technology = $tech$ } }
 }
+
+# Inside an event option
+study! = tech_space_science_1
 ```
 
-The core library defines `id<T>`. The Stellaris library identifies `tech_space_science_1` as a technology. The checker also sees definitions from the mod and its named dependencies. [Reference checking and the set of known ids](12-reference-checking-and-the-set-of-known-ids.md)
+The core library defines how typed parameters are checked. The Stellaris library identifies `tech_space_science_1` as a technology. The checker also sees definitions from the mod and its named dependencies. [Reference checking and the set of known ids](12-reference-checking-and-the-set-of-known-ids.md)
 
 ### Selecting a library
 

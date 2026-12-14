@@ -1,0 +1,43 @@
+# A true cross-product. Every program offers every grant.
+namespace = grants
+
+country_event = {
+    id = grants.1
+    title = "A Night at the Observatory"
+    desc = "The institute has funding for one project. Which team should receive it?"
+    is_triggered_only = yes
+
+    grants.1: funding_options! = {
+        programs = {
+            tech_space_science_1 = "Deep Space Surveys"
+            tech_automated_exploration = "Automated Exploration"
+        }
+        grants = {
+            equipment = { name = "Equipment" reward = { alloys = 100 } }
+            staff = { name = "Staff" reward = { unity = 50 } }
+        }
+    }
+}
+
+type Grant = {
+    name: string
+    reward: entries<resource, number>
+}
+
+macro funding_options(
+    programs: entries<technology, string>,
+    grants: entries<token, Grant>
+) {
+    for! tech, program in $programs$ {
+        for! key, grant in $grants$ {
+            option = {
+                name = {
+                    key = $ID$.$tech$_$key$
+                    english = "$program$ — $grant.name$"
+                }
+                trigger = { has_technology = $tech$ }
+                add_resource = $grant.reward$
+            }
+        }
+    }
+}
